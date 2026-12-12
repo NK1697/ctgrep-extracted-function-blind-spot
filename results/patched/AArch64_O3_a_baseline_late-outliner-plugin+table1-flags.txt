@@ -1,0 +1,30 @@
+### a_baseline  flags: -target aarch64-linux-gnu -ffreestanding -mllvm -select-opti-loop-cycle-gain-threshold=0 -mllvm -disable-loop-level-heuristics -Xclang -load -Xclang /home/user/repro/plugin/LateLoopOutliner.so -fpass-plugin=/home/user/repro/plugin/LateLoopOutliner.so -mllvm -late-outline-funcs=poly_frommsg -O3
+MIR function poly_frommsg.outlined (cases/a_baseline.c) has no IR record; checking it against file-level IR branches
+IR records (functions): ['poly_frommsg']
+MIR records (functions): ['poly_frommsg', 'poly_frommsg.outlined']
+MIR functions with no IR record: ['poly_frommsg.outlined']
+  MIR poly_frommsg: cjump_lines=[9, 9]
+  MIR poly_frommsg.outlined: cjump_lines=[9, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 9]
+CTgrep verdict: FLAGGED poly_frommsg.outlined: introduced cjump at line 12: r[8 * i + j] = mask & ((KYBER_Q + 1) / 2);
+--- conditional branches in the object file:
+0000000000000000 <poly_frommsg>:
+      2c:      	b.ls	0x4c <poly_frommsg+0x4c>
+      38:      	b.ls	0x4c <poly_frommsg+0x4c>
+00000000000008f0 <poly_frommsg.outlined>:
+     910:      	b.eq	0xa18 <poly_frommsg.outlined+0x128>
+     918:      	tbz	w10, #0x0, 0x990 <poly_frommsg.outlined+0xa0>
+     928:      	tbz	w10, #0x1, 0x9a0 <poly_frommsg.outlined+0xb0>
+     938:      	tbz	w10, #0x2, 0x9b0 <poly_frommsg.outlined+0xc0>
+     948:      	tbz	w10, #0x3, 0x9c0 <poly_frommsg.outlined+0xd0>
+     958:      	tbz	w10, #0x4, 0x9d0 <poly_frommsg.outlined+0xe0>
+     968:      	tbz	w10, #0x5, 0x9e0 <poly_frommsg.outlined+0xf0>
+     978:      	tbz	w10, #0x6, 0x9f0 <poly_frommsg.outlined+0x100>
+     988:      	tbz	w10, #0x1f, 0xa00 <poly_frommsg.outlined+0x110>
+     99c:      	tbnz	w10, #0x1, 0x92c <poly_frommsg.outlined+0x3c>
+     9ac:      	tbnz	w10, #0x2, 0x93c <poly_frommsg.outlined+0x4c>
+     9bc:      	tbnz	w10, #0x3, 0x94c <poly_frommsg.outlined+0x5c>
+     9cc:      	tbnz	w10, #0x4, 0x95c <poly_frommsg.outlined+0x6c>
+     9dc:      	tbnz	w10, #0x5, 0x96c <poly_frommsg.outlined+0x7c>
+     9ec:      	tbnz	w10, #0x6, 0x97c <poly_frommsg.outlined+0x8c>
+     9fc:      	tbnz	w10, #0x1f, 0x8fc <poly_frommsg.outlined+0xc>
+     a14:      	b.ne	0x914 <poly_frommsg.outlined+0x24>

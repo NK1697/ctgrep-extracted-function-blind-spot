@@ -1,0 +1,24 @@
+
+results/patched/x86-64_Oz_a_baseline_none/a_baseline.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <poly_frommsg>:
+       0:      	xorl	%eax, %eax
+       2:      	cmpq	$0x20, %rax
+       6:      	je	0x34 <poly_frommsg+0x34>
+       8:      	xorl	%ecx, %ecx
+       a:      	cmpq	$0x8, %rcx
+       e:      	je	0x2b <poly_frommsg+0x2b>
+      10:      	movzbl	(%rsi,%rax), %r8d
+      15:      	xorl	%edx, %edx
+      17:      	btl	%ecx, %r8d
+      1b:      	jae	0x22 <poly_frommsg+0x22>
+      1d:      	movl	$0x681, %edx            # imm = 0x681
+      22:      	movw	%dx, (%rdi,%rcx,2)
+      26:      	incq	%rcx
+      29:      	jmp	0xa <poly_frommsg+0xa>
+      2b:      	incq	%rax
+      2e:      	addq	$0x10, %rdi
+      32:      	jmp	0x2 <poly_frommsg+0x2>
+      34:      	retq

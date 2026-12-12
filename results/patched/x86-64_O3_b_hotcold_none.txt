@@ -1,0 +1,27 @@
+### b_hotcold  flags: -target x86_64-linux-gnu -ffreestanding -O3
+IR records (functions): ['decode_msg']
+MIR records (functions): ['decode_msg']
+MIR functions with no IR record: []
+  MIR decode_msg: cjump_lines=[12, 14, 14, 14, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]
+CTgrep verdict: FLAGGED decode_msg: introduced cjump at line 17: r[8 * i + j] = mask & ((KYBER_Q + 1) / 2);
+--- conditional branches in the object file:
+0000000000000000 <decode_msg>:
+       2:      	jne	0x5 <decode_msg+0x5>
+      21:      	jbe	0x1a2 <decode_msg+0x1a2>
+      31:      	jbe	0x1a2 <decode_msg+0x1a2>
+      4e:      	je	0x9ef <decode_msg+0x9ef>
+      5d:      	jne	0xf0 <decode_msg+0xf0>
+      70:      	jne	0x108 <decode_msg+0x108>
+      83:      	jne	0x120 <decode_msg+0x120>
+      96:      	jne	0x138 <decode_msg+0x138>
+      a9:      	jne	0x150 <decode_msg+0x150>
+      bc:      	jne	0x168 <decode_msg+0x168>
+      cf:      	jne	0x180 <decode_msg+0x180>
+      e2:      	jns	0x40 <decode_msg+0x40>
+     102:      	je	0x76 <decode_msg+0x76>
+     11a:      	je	0x89 <decode_msg+0x89>
+     132:      	je	0x9c <decode_msg+0x9c>
+     14a:      	je	0xaf <decode_msg+0xaf>
+     162:      	je	0xc2 <decode_msg+0xc2>
+     17a:      	je	0xd5 <decode_msg+0xd5>
+     192:      	jns	0x40 <decode_msg+0x40>

@@ -1,0 +1,36 @@
+
+results/patched/x86-64_Oz_b_hotcold_none/b_hotcold.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <decode_msg>:
+       0:      	testl	%edx, %edx
+       2:      	jne	0x5 <decode_msg+0x5>
+       4:      	retq
+       5:      	pushq	%r14
+       7:      	pushq	%rbx
+       8:      	pushq	%rax
+       9:      	movq	%rsi, %rbx
+       c:      	movq	%rdi, %r14
+       f:      	callq	0x14 <decode_msg+0x14>
+      14:      	xorl	%eax, %eax
+      16:      	cmpq	$0x20, %rax
+      1a:      	je	0x47 <decode_msg+0x47>
+      1c:      	xorl	%ecx, %ecx
+      1e:      	cmpq	$0x8, %rcx
+      22:      	je	0x3e <decode_msg+0x3e>
+      24:      	movzbl	(%rbx,%rax), %esi
+      28:      	xorl	%edx, %edx
+      2a:      	btl	%ecx, %esi
+      2d:      	jae	0x34 <decode_msg+0x34>
+      2f:      	movl	$0x681, %edx            # imm = 0x681
+      34:      	movw	%dx, (%r14,%rcx,2)
+      39:      	incq	%rcx
+      3c:      	jmp	0x1e <decode_msg+0x1e>
+      3e:      	incq	%rax
+      41:      	addq	$0x10, %r14
+      45:      	jmp	0x16 <decode_msg+0x16>
+      47:      	addq	$0x8, %rsp
+      4b:      	popq	%rbx
+      4c:      	popq	%r14
+      4e:      	retq

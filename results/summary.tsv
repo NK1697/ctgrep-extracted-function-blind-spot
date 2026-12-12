@@ -1,0 +1,25 @@
+arch	level	case	transformation	new_function	branch_in_object	upstream_ctgrep	patched_ctgrep
+x86-64	O1	a_baseline	none	[]	poly_frommsg 	FLAGGED	FLAGGED
+x86-64	O1	a_baseline	late-outliner-plugin	['poly_frommsg.outlined']	poly_frommsg.outlined 	missed/none	FLAGGED
+x86-64	O1	b_hotcold	none	[]	decode_msg 	FLAGGED	FLAGGED
+x86-64	O1	b_hotcold	hot-cold-split	['decode_msg.cold.1']	decode_msg.cold.1 	missed/none	FLAGGED
+x86-64	O2	a_baseline	none	[]	poly_frommsg 	FLAGGED	FLAGGED
+x86-64	O2	a_baseline	late-outliner-plugin	['poly_frommsg.outlined', 'poly_frommsg.outlined.1']	poly_frommsg.outlined 	missed/none	FLAGGED
+x86-64	O2	b_hotcold	none	[]	decode_msg 	FLAGGED	FLAGGED
+x86-64	O2	b_hotcold	hot-cold-split	['decode_msg.cold.1']	decode_msg.cold.1 	missed/none	FLAGGED
+x86-64	O3	a_baseline	none	[]	poly_frommsg 	FLAGGED	FLAGGED
+x86-64	O3	a_baseline	late-outliner-plugin	['poly_frommsg.outlined']	poly_frommsg.outlined 	missed/none	FLAGGED
+x86-64	O3	b_hotcold	none	[]	decode_msg 	FLAGGED	FLAGGED
+x86-64	O3	b_hotcold	hot-cold-split	['decode_msg.cold.1']	decode_msg.cold.1 	missed/none	FLAGGED
+x86-64	Os	a_baseline	none	[]	poly_frommsg 	FLAGGED	FLAGGED
+x86-64	Os	a_baseline	late-outliner-plugin	['poly_frommsg.outlined']	poly_frommsg.outlined 	missed/none	FLAGGED
+x86-64	Os	b_hotcold	none	[]	decode_msg 	FLAGGED	FLAGGED
+x86-64	Os	b_hotcold	hot-cold-split	['decode_msg.cold.1']	decode_msg.cold.1 	missed/none	FLAGGED
+x86-64	Oz	a_baseline	none	[]	poly_frommsg 	FLAGGED	FLAGGED
+x86-64	Oz	a_baseline	late-outliner-plugin	['poly_frommsg.outlined']	poly_frommsg.outlined 	missed/none	FLAGGED
+x86-64	Oz	b_hotcold	none	[]	decode_msg 	FLAGGED	FLAGGED
+x86-64	Oz	b_hotcold	hot-cold-split	['decode_msg.cold.1']	decode_msg.cold.1 	missed/none	FLAGGED
+AArch64	O3	a_baseline	none+table1-flags	[]	poly_frommsg 	FLAGGED	FLAGGED
+AArch64	O3	a_baseline	late-outliner-plugin+table1-flags	['poly_frommsg.outlined']	poly_frommsg.outlined 	missed/none	FLAGGED
+AArch64	O3	b_hotcold	none+table1-flags	[]	decode_msg 	FLAGGED	FLAGGED
+AArch64	O3	b_hotcold	hot-cold-split+table1-flags	['decode_msg.cold.1']	none	missed/none	missed/none

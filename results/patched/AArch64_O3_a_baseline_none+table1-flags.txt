@@ -1,0 +1,27 @@
+### a_baseline  flags: -target aarch64-linux-gnu -ffreestanding -mllvm -select-opti-loop-cycle-gain-threshold=0 -mllvm -disable-loop-level-heuristics -O3
+IR records (functions): ['poly_frommsg']
+MIR records (functions): ['poly_frommsg']
+MIR functions with no IR record: []
+  MIR poly_frommsg: cjump_lines=[9, 9, 9, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 9]
+CTgrep verdict: FLAGGED poly_frommsg: introduced cjump at line 12: r[8 * i + j] = mask & ((KYBER_Q + 1) / 2);
+--- conditional branches in the object file:
+0000000000000000 <poly_frommsg>:
+      20:      	b.ls	0x15c <poly_frommsg+0x15c>
+      2c:      	b.ls	0x15c <poly_frommsg+0x15c>
+      50:      	b.eq	0x9bc <poly_frommsg+0x9bc>
+      58:      	tbz	w10, #0x0, 0xd0 <poly_frommsg+0xd0>
+      68:      	tbz	w10, #0x1, 0xe0 <poly_frommsg+0xe0>
+      78:      	tbz	w10, #0x2, 0xf0 <poly_frommsg+0xf0>
+      88:      	tbz	w10, #0x3, 0x100 <poly_frommsg+0x100>
+      98:      	tbz	w10, #0x4, 0x110 <poly_frommsg+0x110>
+      a8:      	tbz	w10, #0x5, 0x120 <poly_frommsg+0x120>
+      b8:      	tbz	w10, #0x6, 0x130 <poly_frommsg+0x130>
+      c8:      	tbz	w10, #0x1f, 0x140 <poly_frommsg+0x140>
+      dc:      	tbnz	w10, #0x1, 0x6c <poly_frommsg+0x6c>
+      ec:      	tbnz	w10, #0x2, 0x7c <poly_frommsg+0x7c>
+      fc:      	tbnz	w10, #0x3, 0x8c <poly_frommsg+0x8c>
+     10c:      	tbnz	w10, #0x4, 0x9c <poly_frommsg+0x9c>
+     11c:      	tbnz	w10, #0x5, 0xac <poly_frommsg+0xac>
+     12c:      	tbnz	w10, #0x6, 0xbc <poly_frommsg+0xbc>
+     13c:      	tbnz	w10, #0x1f, 0x3c <poly_frommsg+0x3c>
+     154:      	b.ne	0x54 <poly_frommsg+0x54>

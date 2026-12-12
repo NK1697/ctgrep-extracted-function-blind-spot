@@ -1,0 +1,636 @@
+
+results/patched/AArch64_O3_a_baseline_none+table1-flags/a_baseline.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <poly_frommsg>:
+       0:      	stp	d15, d14, [sp, #-0x50]!
+       4:      	stp	d13, d12, [sp, #0x10]
+       8:      	stp	d11, d10, [sp, #0x20]
+       c:      	stp	d9, d8, [sp, #0x30]
+      10:      	str	x29, [sp, #0x40]
+      14:      	sub	sp, sp, #0x2d0
+      18:      	add	x8, x1, #0x20
+      1c:      	cmp	x8, x0
+      20:      	b.ls	0x15c <poly_frommsg+0x15c>
+      24:      	add	x8, x0, #0x200
+      28:      	cmp	x8, x1
+      2c:      	b.ls	0x15c <poly_frommsg+0x15c>
+      30:      	mov	x8, xzr
+      34:      	add	x9, x0, #0x8
+      38:      	b	0x54 <poly_frommsg+0x54>
+      3c:      	mov	w10, #0x681             // =1665
+      40:      	add	x8, x8, #0x1
+      44:      	strh	w10, [x9, #0x6]
+      48:      	add	x9, x9, #0x10
+      4c:      	cmp	x8, #0x20
+      50:      	b.eq	0x9bc <poly_frommsg+0x9bc>
+      54:      	ldrb	w10, [x1, x8]
+      58:      	tbz	w10, #0x0, 0xd0 <poly_frommsg+0xd0>
+      5c:      	mov	w10, #0x681             // =1665
+      60:      	sturh	w10, [x9, #-0x8]
+      64:      	ldrb	w10, [x1, x8]
+      68:      	tbz	w10, #0x1, 0xe0 <poly_frommsg+0xe0>
+      6c:      	mov	w10, #0x681             // =1665
+      70:      	sturh	w10, [x9, #-0x6]
+      74:      	ldrb	w10, [x1, x8]
+      78:      	tbz	w10, #0x2, 0xf0 <poly_frommsg+0xf0>
+      7c:      	mov	w10, #0x681             // =1665
+      80:      	sturh	w10, [x9, #-0x4]
+      84:      	ldrb	w10, [x1, x8]
+      88:      	tbz	w10, #0x3, 0x100 <poly_frommsg+0x100>
+      8c:      	mov	w10, #0x681             // =1665
+      90:      	sturh	w10, [x9, #-0x2]
+      94:      	ldrb	w10, [x1, x8]
+      98:      	tbz	w10, #0x4, 0x110 <poly_frommsg+0x110>
+      9c:      	mov	w10, #0x681             // =1665
+      a0:      	strh	w10, [x9]
+      a4:      	ldrb	w10, [x1, x8]
+      a8:      	tbz	w10, #0x5, 0x120 <poly_frommsg+0x120>
+      ac:      	mov	w10, #0x681             // =1665
+      b0:      	strh	w10, [x9, #0x2]
+      b4:      	ldrb	w10, [x1, x8]
+      b8:      	tbz	w10, #0x6, 0x130 <poly_frommsg+0x130>
+      bc:      	mov	w10, #0x681             // =1665
+      c0:      	strh	w10, [x9, #0x4]
+      c4:      	ldrsb	w10, [x1, x8]
+      c8:      	tbz	w10, #0x1f, 0x140 <poly_frommsg+0x140>
+      cc:      	b	0x3c <poly_frommsg+0x3c>
+      d0:      	mov	w10, wzr
+      d4:      	sturh	wzr, [x9, #-0x8]
+      d8:      	ldrb	w10, [x1, x8]
+      dc:      	tbnz	w10, #0x1, 0x6c <poly_frommsg+0x6c>
+      e0:      	mov	w10, wzr
+      e4:      	sturh	wzr, [x9, #-0x6]
+      e8:      	ldrb	w10, [x1, x8]
+      ec:      	tbnz	w10, #0x2, 0x7c <poly_frommsg+0x7c>
+      f0:      	mov	w10, wzr
+      f4:      	sturh	wzr, [x9, #-0x4]
+      f8:      	ldrb	w10, [x1, x8]
+      fc:      	tbnz	w10, #0x3, 0x8c <poly_frommsg+0x8c>
+     100:      	mov	w10, wzr
+     104:      	sturh	wzr, [x9, #-0x2]
+     108:      	ldrb	w10, [x1, x8]
+     10c:      	tbnz	w10, #0x4, 0x9c <poly_frommsg+0x9c>
+     110:      	mov	w10, wzr
+     114:      	strh	wzr, [x9]
+     118:      	ldrb	w10, [x1, x8]
+     11c:      	tbnz	w10, #0x5, 0xac <poly_frommsg+0xac>
+     120:      	mov	w10, wzr
+     124:      	strh	wzr, [x9, #0x2]
+     128:      	ldrb	w10, [x1, x8]
+     12c:      	tbnz	w10, #0x6, 0xbc <poly_frommsg+0xbc>
+     130:      	mov	w10, wzr
+     134:      	strh	wzr, [x9, #0x4]
+     138:      	ldrsb	w10, [x1, x8]
+     13c:      	tbnz	w10, #0x1f, 0x3c <poly_frommsg+0x3c>
+     140:      	mov	w10, wzr
+     144:      	add	x8, x8, #0x1
+     148:      	strh	wzr, [x9, #0x6]
+     14c:      	add	x9, x9, #0x10
+     150:      	cmp	x8, #0x20
+     154:      	b.ne	0x54 <poly_frommsg+0x54>
+     158:      	b	0x9bc <poly_frommsg+0x9bc>
+     15c:      	movi	v0.16b, #0x1
+     160:      	movi	v1.16b, #0x2
+     164:      	ldr	q2, [x1]
+     168:      	movi	v4.16b, #0x40
+     16c:      	movi	v7.16b, #0x4
+     170:      	mov	w8, #0x681              // =1665
+     174:      	movi	v17.16b, #0x10
+     178:      	movi	v6.16b, #0x8
+     17c:      	adrp	x11, 0x0 <poly_frommsg>
+     180:      	movi	v20.16b, #0x20
+     184:      	dup	v26.8h, w8
+     188:      	adrp	x8, 0x0 <poly_frommsg>
+     18c:      	and	v0.16b, v2.16b, v0.16b
+     190:      	and	v1.16b, v2.16b, v1.16b
+     194:      	adrp	x9, 0x0 <poly_frommsg>
+     198:      	and	v4.16b, v2.16b, v4.16b
+     19c:      	and	v7.16b, v2.16b, v7.16b
+     1a0:      	adrp	x10, 0x0 <poly_frommsg>
+     1a4:      	and	v17.16b, v2.16b, v17.16b
+     1a8:      	and	v16.16b, v2.16b, v6.16b
+     1ac:      	adrp	x12, 0x0 <poly_frommsg>
+     1b0:      	cmeq	v3.16b, v0.16b, #0
+     1b4:      	cmeq	v5.16b, v1.16b, #0
+     1b8:      	cmge	v0.16b, v2.16b, #0
+     1bc:      	cmeq	v1.16b, v4.16b, #0
+     1c0:      	ldr	q4, [x9]
+     1c4:      	adrp	x9, 0x0 <poly_frommsg>
+     1c8:      	and	v2.16b, v2.16b, v20.16b
+     1cc:      	cmeq	v20.16b, v7.16b, #0
+     1d0:      	cmeq	v7.16b, v17.16b, #0
+     1d4:      	sshll2	v18.8h, v3.16b, #0x0
+     1d8:      	str	q4, [sp, #0x260]
+     1dc:      	sshll	v3.8h, v3.8b, #0x0
+     1e0:      	sshll	v17.8h, v1.8b, #0x0
+     1e4:      	sshll2	v19.8h, v5.16b, #0x0
+     1e8:      	sshll	v21.8h, v5.8b, #0x0
+     1ec:      	ldr	q5, [x10]
+     1f0:      	adrp	x10, 0x0 <poly_frommsg>
+     1f4:      	cmeq	v16.16b, v16.16b, #0
+     1f8:      	bic	v28.16b, v26.16b, v3.16b
+     1fc:      	sshll	v3.8h, v0.8b, #0x0
+     200:      	bic	v13.16b, v26.16b, v18.16b
+     204:      	str	q5, [sp, #0x210]
+     208:      	bic	v22.16b, v26.16b, v17.16b
+     20c:      	cmeq	v2.16b, v2.16b, #0
+     210:      	bic	v14.16b, v26.16b, v19.16b
+     214:      	sshll	v18.8h, v20.8b, #0x0
+     218:      	sshll2	v19.8h, v20.16b, #0x0
+     21c:      	bic	v23.16b, v26.16b, v3.16b
+     220:      	ldr	q3, [x8]
+     224:      	adrp	x8, 0x0 <poly_frommsg>
+     228:      	bic	v29.16b, v26.16b, v21.16b
+     22c:      	sshll	v20.8h, v16.8b, #0x0
+     230:      	sshll2	v21.8h, v16.16b, #0x0
+     234:      	str	q3, [sp, #0x2a0]
+     238:      	sshll	v24.8h, v7.8b, #0x0
+     23c:      	sshll	v25.8h, v2.8b, #0x0
+     240:      	tbl	v3.16b, { v22.16b, v23.16b }, v3.16b
+     244:      	bic	v8.16b, v26.16b, v19.16b
+     248:      	bic	v10.16b, v26.16b, v18.16b
+     24c:      	bic	v9.16b, v26.16b, v21.16b
+     250:      	bic	v11.16b, v26.16b, v20.16b
+     254:      	mov	v19.16b, v22.16b
+     258:      	bic	v20.16b, v26.16b, v24.16b
+     25c:      	sshll2	v6.8h, v0.16b, #0x0
+     260:      	ldr	q0, [x11]
+     264:      	adrp	x11, 0x0 <poly_frommsg>
+     268:      	bic	v21.16b, v26.16b, v25.16b
+     26c:      	sshll2	v18.8h, v7.16b, #0x0
+     270:      	str	q3, [sp, #0x2c0]
+     274:      	ldr	q3, [x8]
+     278:      	adrp	x8, 0x0 <poly_frommsg>
+     27c:      	ldr	q27, [x8]
+     280:      	adrp	x8, 0x0 <poly_frommsg>
+     284:      	str	q0, [sp, #0x1f0]
+     288:      	ldr	q17, [x8]
+     28c:      	adrp	x8, 0x0 <poly_frommsg>
+     290:      	str	q3, [sp, #0x270]
+     294:      	tbl	v30.16b, { v22.16b, v23.16b }, v3.16b
+     298:      	ldr	q3, [x8]
+     29c:      	adrp	x8, 0x0 <poly_frommsg>
+     2a0:      	str	q17, [sp, #0x280]
+     2a4:      	tbl	v24.16b, { v22.16b, v23.16b }, v17.16b
+     2a8:      	sshll2	v17.8h, v1.16b, #0x0
+     2ac:      	ldr	q1, [x8]
+     2b0:      	mov	v19.h[7], v23.h[6]
+     2b4:      	str	q3, [sp, #0x250]
+     2b8:      	tbl	v12.16b, { v22.16b, v23.16b }, v3.16b
+     2bc:      	tbl	v3.16b, { v20.16b, v21.16b }, v0.16b
+     2c0:      	trn2	v0.8h, v20.8h, v21.8h
+     2c4:      	str	q1, [sp, #0x1e0]
+     2c8:      	tbl	v31.16b, { v20.16b, v21.16b }, v1.16b
+     2cc:      	zip2	v1.8h, v20.8h, v21.8h
+     2d0:      	adrp	x8, 0x0 <poly_frommsg>
+     2d4:      	sshll2	v7.8h, v2.16b, #0x0
+     2d8:      	zip2	v15.8h, v22.8h, v23.8h
+     2dc:      	ldr	q2, [x8]
+     2e0:      	tbl	v25.16b, { v22.16b, v23.16b }, v27.16b
+     2e4:      	tbl	v16.16b, { v22.16b, v23.16b }, v4.16b
+     2e8:      	mov	v0.s[3], v12.s[3]
+     2ec:      	ldr	q23, [x9]
+     2f0:      	adrp	x8, 0x0 <poly_frommsg>
+     2f4:      	mov	v1.s[3], v19.s[3]
+     2f8:      	str	q2, [sp, #0x200]
+     2fc:      	tbl	v2.16b, { v20.16b, v21.16b }, v2.16b
+     300:      	tbl	v4.16b, { v20.16b, v21.16b }, v23.16b
+     304:      	tbl	v5.16b, { v20.16b, v21.16b }, v5.16b
+     308:      	adrp	x9, 0x0 <poly_frommsg>
+     30c:      	mov	v22.16b, v20.16b
+     310:      	mov	v3.s[3], v16.s[3]
+     314:      	str	q23, [sp, #0x150]
+     318:      	str	q27, [sp, #0x1d0]
+     31c:      	zip1	v16.8h, v13.8h, v14.8h
+     320:      	stp	q1, q0, [sp, #0x110]
+     324:      	mov	v0.16b, v10.16b
+     328:      	mov	v2.s[3], v15.s[3]
+     32c:      	mov	v4.s[3], v30.s[3]
+     330:      	mov	v5.s[3], v25.s[3]
+     334:      	mov	v22.h[5], v21.h[4]
+     338:      	trn2	v1.8h, v10.8h, v11.8h
+     33c:      	bic	v20.16b, v26.16b, v18.16b
+     340:      	bic	v17.16b, v26.16b, v17.16b
+     344:      	mov	v0.h[3], v11.h[2]
+     348:      	bic	v18.16b, v26.16b, v6.16b
+     34c:      	ldr	q6, [sp, #0x2c0]
+     350:      	str	q2, [sp, #0x100]
+     354:      	ldr	q2, [x9]
+     358:      	adrp	x9, 0x0 <poly_frommsg>
+     35c:      	stp	q5, q4, [sp, #0x160]
+     360:      	mov	v22.s[3], v24.s[3]
+     364:      	mov	v31.s[3], v6.s[3]
+     368:      	str	q2, [sp, #0x240]
+     36c:      	bic	v21.16b, v26.16b, v7.16b
+     370:      	ldr	q7, [x11]
+     374:      	str	q0, [sp, #0xe0]
+     378:      	ldr	q0, [x8]
+     37c:      	adrp	x8, 0x0 <poly_frommsg>
+     380:      	ldr	q5, [x8]
+     384:      	adrp	x8, 0x0 <poly_frommsg>
+     388:      	tbl	v30.16b, { v28.16b, v29.16b }, v7.16b
+     38c:      	str	q0, [sp, #0x50]
+     390:      	tbl	v0.16b, { v10.16b, v11.16b }, v0.16b
+     394:      	tbl	v24.16b, { v20.16b, v21.16b }, v23.16b
+     398:      	stp	q22, q3, [sp, #0x130]
+     39c:      	ldr	q3, [x10]
+     3a0:      	adrp	x10, 0x0 <poly_frommsg>
+     3a4:      	str	q5, [sp, #0x220]
+     3a8:      	zip2	v22.8h, v8.8h, v9.8h
+     3ac:      	str	q31, [sp, #0x190]
+     3b0:      	str	q0, [sp, #0xf0]
+     3b4:      	tbl	v0.16b, { v10.16b, v11.16b }, v2.16b
+     3b8:      	ldr	q2, [x9]
+     3bc:      	adrp	x9, 0x0 <poly_frommsg>
+     3c0:      	str	q3, [sp, #0x230]
+     3c4:      	str	q2, [sp, #0x180]
+     3c8:      	ldr	q6, [x9]
+     3cc:      	str	q7, [sp, #0x2c0]
+     3d0:      	str	q0, [sp, #0xd0]
+     3d4:      	tbl	v0.16b, { v10.16b, v11.16b }, v5.16b
+     3d8:      	mov	v5.16b, v2.16b
+     3dc:      	str	q6, [sp, #0x290]
+     3e0:      	tbl	v12.16b, { v28.16b, v29.16b }, v6.16b
+     3e4:      	stp	q0, q1, [sp, #0xb0]
+     3e8:      	zip2	v0.8h, v10.8h, v11.8h
+     3ec:      	tbl	v1.16b, { v10.16b, v11.16b }, v3.16b
+     3f0:      	ldr	q3, [x8]
+     3f4:      	add	x8, sp, #0x190
+     3f8:      	tbl	v15.16b, { v28.16b, v29.16b }, v3.16b
+     3fc:      	str	q3, [sp, #0x1c0]
+     400:      	str	q0, [sp, #0x90]
+     404:      	tbl	v0.16b, { v10.16b, v11.16b }, v2.16b
+     408:      	ldr	q2, [x10]
+     40c:      	zip2	v11.8h, v28.8h, v29.8h
+     410:      	str	q2, [sp, #0x2b0]
+     414:      	tbl	v31.16b, { v28.16b, v29.16b }, v2.16b
+     418:      	ldr	q2, [sp, #0x2a0]
+     41c:      	stp	q0, q1, [sp, #0x60]
+     420:      	zip1	v0.8h, v28.8h, v29.8h
+     424:      	tbl	v4.16b, { v17.16b, v18.16b }, v2.16b
+     428:      	ldp	q2, q6, [sp, #0x260]
+     42c:      	mov	v1.16b, v3.16b
+     430:      	ldr	q3, [x12]
+     434:      	str	q0, [sp, #0xa0]
+     438:      	trn2	v0.8h, v28.8h, v29.8h
+     43c:      	tbl	v29.16b, { v28.16b, v29.16b }, v3.16b
+     440:      	mov	v28.16b, v17.16b
+     444:      	str	q3, [sp, #0x1b0]
+     448:      	str	q0, [sp, #0x80]
+     44c:      	tbl	v0.16b, { v17.16b, v18.16b }, v6.16b
+     450:      	mov	v28.h[7], v18.h[6]
+     454:      	trn2	v6.8h, v13.8h, v14.8h
+     458:      	stp	q0, q4, [sp, #0x30]
+     45c:      	tbl	v4.16b, { v17.16b, v18.16b }, v27.16b
+     460:      	tbl	v0.16b, { v17.16b, v18.16b }, v2.16b
+     464:      	zip2	v27.8h, v17.8h, v18.8h
+     468:      	stp	q0, q4, [sp, #0x10]
+     46c:      	ldr	q0, [sp, #0x280]
+     470:      	mov	v4.16b, v20.16b
+     474:      	tbl	v0.16b, { v17.16b, v18.16b }, v0.16b
+     478:      	mov	v4.h[5], v21.h[4]
+     47c:      	str	q0, [sp]
+     480:      	ldr	q0, [sp, #0x250]
+     484:      	tbl	v10.16b, { v17.16b, v18.16b }, v0.16b
+     488:      	ldr	q0, [sp, #0x1e0]
+     48c:      	trn2	v18.8h, v20.8h, v21.8h
+     490:      	zip2	v17.8h, v20.8h, v21.8h
+     494:      	tbl	v25.16b, { v20.16b, v21.16b }, v0.16b
+     498:      	ldr	q0, [sp, #0x210]
+     49c:      	tbl	v23.16b, { v20.16b, v21.16b }, v0.16b
+     4a0:      	ldp	q2, q0, [sp, #0x1f0]
+     4a4:      	mov	v17.s[3], v28.s[3]
+     4a8:      	ldr	q28, [sp, #0x50]
+     4ac:      	mov	v18.s[3], v10.s[3]
+     4b0:      	tbl	v19.16b, { v20.16b, v21.16b }, v2.16b
+     4b4:      	tbl	v7.16b, { v20.16b, v21.16b }, v0.16b
+     4b8:      	tbl	v20.16b, { v8.16b, v9.16b }, v5.16b
+     4bc:      	tbl	v5.16b, { v13.16b, v14.16b }, v1.16b
+     4c0:      	ldr	q1, [sp, #0x230]
+     4c4:      	tbl	v0.16b, { v13.16b, v14.16b }, v3.16b
+     4c8:      	ldr	q2, [sp, #0x290]
+     4cc:      	tbl	v21.16b, { v8.16b, v9.16b }, v1.16b
+     4d0:      	tbl	v3.16b, { v13.16b, v14.16b }, v2.16b
+     4d4:      	ldp	q2, q1, [sp, #0x2b0]
+     4d8:      	mov	v7.s[3], v27.s[3]
+     4dc:      	tbl	v1.16b, { v13.16b, v14.16b }, v1.16b
+     4e0:      	mov	v0.s[1], v20.s[1]
+     4e4:      	ldr	q27, [sp, #0x220]
+     4e8:      	tbl	v2.16b, { v13.16b, v14.16b }, v2.16b
+     4ec:      	zip2	v13.8h, v13.8h, v14.8h
+     4f0:      	mov	v20.16b, v8.16b
+     4f4:      	tbl	v27.16b, { v8.16b, v9.16b }, v27.16b
+     4f8:      	trn2	v14.8h, v8.8h, v9.8h
+     4fc:      	mov	v1.s[1], v21.s[1]
+     500:      	ldr	q21, [sp, #0x240]
+     504:      	mov	v0.d[1], v7.d[1]
+     508:      	mov	v2.s[1], v22.s[1]
+     50c:      	tbl	v22.16b, { v8.16b, v9.16b }, v28.16b
+     510:      	mov	v20.h[3], v9.h[2]
+     514:      	tbl	v21.16b, { v8.16b, v9.16b }, v21.16b
+     518:      	mov	v13.s[1], v27.s[1]
+     51c:      	ldp	q8, q27, [sp]
+     520:      	ldr	q7, [sp, #0x20]
+     524:      	mov	v3.s[1], v14.s[1]
+     528:      	mov	v1.d[1], v17.d[1]
+     52c:      	mov	v4.s[3], v8.s[3]
+     530:      	movi	v17.16b, #0x40
+     534:      	mov	v2.d[1], v18.d[1]
+     538:      	mov	v19.s[3], v27.s[3]
+     53c:      	mov	v23.s[3], v7.s[3]
+     540:      	mov	v5.s[1], v20.s[1]
+     544:      	ldr	q7, [sp, #0x30]
+     548:      	mov	v6.s[1], v21.s[1]
+     54c:      	mov	v16.s[1], v22.s[1]
+     550:      	stp	q1, q0, [x0, #0xe0]
+     554:      	mov	v13.d[1], v4.d[1]
+     558:      	ldp	q4, q0, [sp, #0x60]
+     55c:      	mov	v3.d[1], v19.d[1]
+     560:      	mov	v24.s[3], v7.s[3]
+     564:      	mov	v30.s[1], v0.s[1]
+     568:      	ldr	q0, [sp, #0x90]
+     56c:      	mov	v5.d[1], v23.d[1]
+     570:      	mov	v29.s[1], v4.s[1]
+     574:      	ldr	q7, [sp, #0x40]
+     578:      	movi	v4.16b, #0x20
+     57c:      	mov	v31.s[1], v0.s[1]
+     580:      	ldp	q1, q0, [sp, #0xb0]
+     584:      	stp	q13, q2, [x0, #0xc0]
+     588:      	ldr	q2, [sp, #0x80]
+     58c:      	mov	v25.s[3], v7.s[3]
+     590:      	stp	q5, q3, [x0, #0xa0]
+     594:      	mov	v6.d[1], v24.d[1]
+     598:      	mov	v12.s[1], v0.s[1]
+     59c:      	ldr	q0, [sp, #0x100]
+     5a0:      	mov	v11.s[1], v1.s[1]
+     5a4:      	ldr	q1, [sp, #0xa0]
+     5a8:      	mov	v29.d[1], v0.d[1]
+     5ac:      	ldr	q0, [sp, #0xe0]
+     5b0:      	mov	v16.d[1], v25.d[1]
+     5b4:      	mov	v15.s[1], v0.s[1]
+     5b8:      	ldr	q0, [sp, #0x110]
+     5bc:      	mov	v30.d[1], v0.d[1]
+     5c0:      	ldr	q0, [sp, #0xd0]
+     5c4:      	stp	q16, q6, [x0, #0x80]
+     5c8:      	movi	v6.16b, #0x4
+     5cc:      	movi	v16.16b, #0x8
+     5d0:      	mov	v2.s[1], v0.s[1]
+     5d4:      	ldr	q0, [sp, #0x120]
+     5d8:      	mov	v31.d[1], v0.d[1]
+     5dc:      	ldr	q0, [sp, #0xf0]
+     5e0:      	stp	q30, q29, [x0, #0x60]
+     5e4:      	mov	v1.s[1], v0.s[1]
+     5e8:      	ldp	q3, q0, [sp, #0x130]
+     5ec:      	mov	v11.d[1], v3.d[1]
+     5f0:      	mov	v12.d[1], v0.d[1]
+     5f4:      	ldp	q3, q0, [sp, #0x160]
+     5f8:      	mov	v2.d[1], v0.d[1]
+     5fc:      	ldr	q0, [sp, #0x190]
+     600:      	mov	v15.d[1], v3.d[1]
+     604:      	stp	q11, q31, [x0, #0x40]
+     608:      	movi	v3.16b, #0x10
+     60c:      	ldr	q11, [sp, #0x1b0]
+     610:      	mov	v1.d[1], v0.d[1]
+     614:      	stp	q15, q12, [x0, #0x20]
+     618:      	ldr	q12, [sp, #0x250]
+     61c:      	stp	q1, q2, [x0]
+     620:      	movi	v1.16b, #0x1
+     624:      	movi	v2.16b, #0x2
+     628:      	ldr	q0, [x1, #0x10]
+     62c:      	and	v3.16b, v0.16b, v3.16b
+     630:      	and	v4.16b, v0.16b, v4.16b
+     634:      	and	v17.16b, v0.16b, v17.16b
+     638:      	and	v1.16b, v0.16b, v1.16b
+     63c:      	and	v2.16b, v0.16b, v2.16b
+     640:      	and	v6.16b, v0.16b, v6.16b
+     644:      	and	v16.16b, v0.16b, v16.16b
+     648:      	cmge	v0.16b, v0.16b, #0
+     64c:      	cmeq	v3.16b, v3.16b, #0
+     650:      	cmeq	v4.16b, v4.16b, #0
+     654:      	cmeq	v1.16b, v1.16b, #0
+     658:      	cmeq	v2.16b, v2.16b, #0
+     65c:      	cmeq	v6.16b, v6.16b, #0
+     660:      	sshll	v18.8h, v3.8b, #0x0
+     664:      	sshll2	v22.8h, v4.16b, #0x0
+     668:      	sshll2	v3.8h, v3.16b, #0x0
+     66c:      	sshll2	v5.8h, v1.16b, #0x0
+     670:      	sshll	v1.8h, v1.8b, #0x0
+     674:      	sshll2	v7.8h, v2.16b, #0x0
+     678:      	sshll	v2.8h, v2.8b, #0x0
+     67c:      	bic	v19.16b, v26.16b, v1.16b
+     680:      	cmeq	v1.16b, v17.16b, #0
+     684:      	bic	v29.16b, v26.16b, v5.16b
+     688:      	bic	v20.16b, v26.16b, v2.16b
+     68c:      	sshll	v5.8h, v4.8b, #0x0
+     690:      	sshll	v4.8h, v0.8b, #0x0
+     694:      	sshll2	v0.8h, v0.16b, #0x0
+     698:      	sshll	v2.8h, v6.8b, #0x0
+     69c:      	bic	v30.16b, v26.16b, v7.16b
+     6a0:      	sshll	v23.8h, v1.8b, #0x0
+     6a4:      	sshll2	v1.8h, v1.16b, #0x0
+     6a8:      	cmeq	v7.16b, v16.16b, #0
+     6ac:      	st1	{ v19.2d, v20.2d }, [x8]
+     6b0:      	bic	v18.16b, v26.16b, v18.16b
+     6b4:      	bic	v20.16b, v26.16b, v3.16b
+     6b8:      	bic	v19.16b, v26.16b, v5.16b
+     6bc:      	bic	v24.16b, v26.16b, v2.16b
+     6c0:      	sshll2	v5.8h, v6.16b, #0x0
+     6c4:      	bic	v9.16b, v26.16b, v1.16b
+     6c8:      	mov	v1.16b, v18.16b
+     6cc:      	sshll	v6.8h, v7.8b, #0x0
+     6d0:      	bic	v10.16b, v26.16b, v0.16b
+     6d4:      	ldr	q0, [sp, #0x1e0]
+     6d8:      	bic	v13.16b, v26.16b, v23.16b
+     6dc:      	bic	v14.16b, v26.16b, v4.16b
+     6e0:      	trn2	v4.8h, v18.8h, v19.8h
+     6e4:      	sshll2	v7.8h, v7.16b, #0x0
+     6e8:      	mov	v1.h[5], v19.h[4]
+     6ec:      	tbl	v3.16b, { v18.16b, v19.16b }, v0.16b
+     6f0:      	bic	v25.16b, v26.16b, v6.16b
+     6f4:      	bic	v16.16b, v26.16b, v5.16b
+     6f8:      	mov	v5.16b, v24.16b
+     6fc:      	bic	v21.16b, v26.16b, v22.16b
+     700:      	bic	v17.16b, v26.16b, v7.16b
+     704:      	zip2	v7.8h, v18.8h, v19.8h
+     708:      	ldp	q31, q23, [sp, #0x1c0]
+     70c:      	str	q1, [sp, #0x130]
+     710:      	ldr	q1, [sp, #0x150]
+     714:      	mov	v5.h[3], v25.h[2]
+     718:      	tbl	v0.16b, { v20.16b, v21.16b }, v0.16b
+     71c:      	tbl	v2.16b, { v18.16b, v19.16b }, v1.16b
+     720:      	tbl	v26.16b, { v20.16b, v21.16b }, v1.16b
+     724:      	stp	q7, q5, [sp, #0xd0]
+     728:      	tbl	v7.16b, { v24.16b, v25.16b }, v28.16b
+     72c:      	stp	q2, q3, [sp, #0x160]
+     730:      	ldr	q2, [sp, #0x210]
+     734:      	tbl	v3.16b, { v18.16b, v19.16b }, v2.16b
+     738:      	tbl	v27.16b, { v20.16b, v21.16b }, v2.16b
+     73c:      	mov	v2.16b, v9.16b
+     740:      	mov	v2.h[7], v10.h[6]
+     744:      	str	q3, [sp, #0x140]
+     748:      	ldr	q3, [sp, #0x1f0]
+     74c:      	tbl	v6.16b, { v18.16b, v19.16b }, v3.16b
+     750:      	stp	q4, q6, [sp, #0x110]
+     754:      	ldr	q4, [sp, #0x200]
+     758:      	tbl	v6.16b, { v18.16b, v19.16b }, v4.16b
+     75c:      	ldr	q18, [sp, #0x240]
+     760:      	mov	v19.16b, v28.16b
+     764:      	tbl	v19.16b, { v16.16b, v17.16b }, v28.16b
+     768:      	tbl	v28.16b, { v20.16b, v21.16b }, v3.16b
+     76c:      	tbl	v5.16b, { v24.16b, v25.16b }, v18.16b
+     770:      	tbl	v18.16b, { v16.16b, v17.16b }, v18.16b
+     774:      	stp	q5, q7, [sp, #0xf0]
+     778:      	trn2	v1.8h, v24.8h, v25.8h
+     77c:      	ldr	q7, [sp, #0x220]
+     780:      	tbl	v5.16b, { v24.16b, v25.16b }, v7.16b
+     784:      	tbl	v7.16b, { v16.16b, v17.16b }, v7.16b
+     788:      	stp	q5, q1, [sp, #0xb0]
+     78c:      	zip2	v5.8h, v24.8h, v25.8h
+     790:      	str	q7, [sp, #0x220]
+     794:      	trn2	v7.8h, v29.8h, v30.8h
+     798:      	stp	q6, q5, [sp, #0x90]
+     79c:      	ldr	q6, [sp, #0x230]
+     7a0:      	tbl	v5.16b, { v24.16b, v25.16b }, v6.16b
+     7a4:      	tbl	v6.16b, { v16.16b, v17.16b }, v6.16b
+     7a8:      	str	q5, [sp, #0x80]
+     7ac:      	ldr	q5, [sp, #0x180]
+     7b0:      	stp	q6, q18, [sp, #0x40]
+     7b4:      	tbl	v18.16b, { v20.16b, v21.16b }, v4.16b
+     7b8:      	tbl	v22.16b, { v24.16b, v25.16b }, v5.16b
+     7bc:      	ldr	q25, [sp, #0x2a0]
+     7c0:      	tbl	v6.16b, { v16.16b, v17.16b }, v5.16b
+     7c4:      	trn2	v5.8h, v16.8h, v17.8h
+     7c8:      	tbl	v1.16b, { v9.16b, v10.16b }, v25.16b
+     7cc:      	stp	q19, q22, [sp, #0x60]
+     7d0:      	mov	v19.16b, v16.16b
+     7d4:      	ldp	q24, q22, [sp, #0x260]
+     7d8:      	str	q5, [sp, #0x180]
+     7dc:      	zip2	v5.8h, v16.8h, v17.8h
+     7e0:      	zip2	v16.8h, v20.8h, v21.8h
+     7e4:      	mov	v19.h[3], v17.h[2]
+     7e8:      	trn2	v17.8h, v20.8h, v21.8h
+     7ec:      	tbl	v15.16b, { v9.16b, v10.16b }, v22.16b
+     7f0:      	mov	v16.s[3], v2.s[3]
+     7f4:      	ldr	q2, [sp, #0x40]
+     7f8:      	stp	q5, q6, [sp, #0x20]
+     7fc:      	stp	q0, q19, [sp, #0x230]
+     800:      	tbl	v0.16b, { v9.16b, v10.16b }, v23.16b
+     804:      	tbl	v5.16b, { v29.16b, v30.16b }, v31.16b
+     808:      	ldp	q19, q8, [sp, #0x280]
+     80c:      	mov	v6.16b, v20.16b
+     810:      	zip2	v20.8h, v9.8h, v10.8h
+     814:      	mov	v26.s[3], v15.s[3]
+     818:      	str	q0, [sp, #0x1f0]
+     81c:      	tbl	v0.16b, { v9.16b, v10.16b }, v24.16b
+     820:      	tbl	v4.16b, { v29.16b, v30.16b }, v8.16b
+     824:      	mov	v6.h[5], v21.h[4]
+     828:      	tbl	v21.16b, { v9.16b, v10.16b }, v12.16b
+     82c:      	tbl	v9.16b, { v9.16b, v10.16b }, v19.16b
+     830:      	zip1	v10.8h, v29.8h, v30.8h
+     834:      	mov	v18.s[3], v20.s[3]
+     838:      	tbl	v20.16b, { v13.16b, v14.16b }, v12.16b
+     83c:      	tbl	v19.16b, { v13.16b, v14.16b }, v19.16b
+     840:      	stp	q0, q1, [sp, #0x200]
+     844:      	ldp	q1, q0, [sp, #0x2b0]
+     848:      	mov	v17.s[3], v21.s[3]
+     84c:      	mov	v6.s[3], v9.s[3]
+     850:      	tbl	v3.16b, { v29.16b, v30.16b }, v1.16b
+     854:      	tbl	v1.16b, { v29.16b, v30.16b }, v0.16b
+     858:      	tbl	v0.16b, { v29.16b, v30.16b }, v11.16b
+     85c:      	zip2	v30.8h, v29.8h, v30.8h
+     860:      	mov	v1.s[1], v2.s[1]
+     864:      	ldp	q21, q2, [sp, #0x20]
+     868:      	mov	v3.s[1], v21.s[1]
+     86c:      	mov	v21.16b, v13.16b
+     870:      	mov	v0.s[1], v2.s[1]
+     874:      	ldr	q2, [sp, #0x50]
+     878:      	mov	v7.s[1], v2.s[1]
+     87c:      	ldr	q2, [sp, #0x1f0]
+     880:      	mov	v1.d[1], v16.d[1]
+     884:      	tbl	v16.16b, { v13.16b, v14.16b }, v22.16b
+     888:      	mov	v3.d[1], v17.d[1]
+     88c:      	mov	v27.s[3], v2.s[3]
+     890:      	ldr	q2, [sp, #0x240]
+     894:      	mov	v0.d[1], v18.d[1]
+     898:      	tbl	v17.16b, { v13.16b, v14.16b }, v23.16b
+     89c:      	tbl	v18.16b, { v13.16b, v14.16b }, v24.16b
+     8a0:      	mov	v21.h[7], v14.h[6]
+     8a4:      	mov	v5.s[1], v2.s[1]
+     8a8:      	ldp	q2, q22, [sp, #0x200]
+     8ac:      	mov	v7.d[1], v26.d[1]
+     8b0:      	mov	v28.s[3], v2.s[3]
+     8b4:      	ldr	q2, [sp, #0x180]
+     8b8:      	stp	q1, q0, [x0, #0x1e0]
+     8bc:      	mov	v4.s[1], v2.s[1]
+     8c0:      	ldp	q2, q29, [sp, #0x220]
+     8c4:      	mov	v5.d[1], v27.d[1]
+     8c8:      	ld1	{ v26.2d, v27.2d }, [x8]
+     8cc:      	mov	v30.s[1], v2.s[1]
+     8d0:      	mov	v29.s[3], v22.s[3]
+     8d4:      	ldr	q22, [sp, #0x60]
+     8d8:      	mov	v4.d[1], v28.d[1]
+     8dc:      	tbl	v0.16b, { v26.16b, v27.16b }, v11.16b
+     8e0:      	tbl	v1.16b, { v26.16b, v27.16b }, v31.16b
+     8e4:      	mov	v10.s[1], v22.s[1]
+     8e8:      	zip1	v23.8h, v26.8h, v27.8h
+     8ec:      	trn2	v24.8h, v26.8h, v27.8h
+     8f0:      	tbl	v2.16b, { v13.16b, v14.16b }, v25.16b
+     8f4:      	zip2	v25.8h, v13.8h, v14.8h
+     8f8:      	mov	v30.d[1], v6.d[1]
+     8fc:      	ldp	q22, q6, [sp, #0x2b0]
+     900:      	stp	q5, q4, [x0, #0x1a0]
+     904:      	ldr	q5, [sp, #0xa0]
+     908:      	mov	v10.d[1], v29.d[1]
+     90c:      	tbl	v6.16b, { v26.16b, v27.16b }, v6.16b
+     910:      	tbl	v22.16b, { v26.16b, v27.16b }, v22.16b
+     914:      	stp	q30, q3, [x0, #0x1c0]
+     918:      	tbl	v3.16b, { v26.16b, v27.16b }, v8.16b
+     91c:      	zip2	v26.8h, v26.8h, v27.8h
+     920:      	ldp	q4, q27, [sp, #0x80]
+     924:      	stp	q10, q7, [x0, #0x180]
+     928:      	mov	v6.s[1], v4.s[1]
+     92c:      	ldr	q4, [sp, #0x110]
+     930:      	mov	v22.s[1], v5.s[1]
+     934:      	ldr	q5, [sp, #0xb0]
+     938:      	mov	v27.s[3], v25.s[3]
+     93c:      	ldr	q25, [sp, #0x70]
+     940:      	mov	v4.s[3], v20.s[3]
+     944:      	ldp	q20, q7, [sp, #0x130]
+     948:      	mov	v26.s[1], v5.s[1]
+     94c:      	mov	v0.s[1], v25.s[1]
+     950:      	ldp	q5, q25, [sp, #0xc0]
+     954:      	mov	v3.s[1], v5.s[1]
+     958:      	ldr	q5, [sp, #0xe0]
+     95c:      	mov	v20.s[3], v19.s[3]
+     960:      	mov	v22.d[1], v4.d[1]
+     964:      	ldr	q19, [sp, #0x120]
+     968:      	mov	v1.s[1], v5.s[1]
+     96c:      	ldp	q5, q4, [sp, #0x160]
+     970:      	mov	v25.s[3], v21.s[3]
+     974:      	mov	v4.s[3], v2.s[3]
+     978:      	mov	v19.s[3], v18.s[3]
+     97c:      	mov	v5.s[3], v16.s[3]
+     980:      	ldp	q16, q2, [sp, #0xf0]
+     984:      	mov	v7.s[3], v17.s[3]
+     988:      	mov	v23.s[1], v2.s[1]
+     98c:      	mov	v0.d[1], v27.d[1]
+     990:      	mov	v26.d[1], v20.d[1]
+     994:      	mov	v24.s[1], v16.s[1]
+     998:      	mov	v6.d[1], v25.d[1]
+     99c:      	mov	v3.d[1], v19.d[1]
+     9a0:      	mov	v1.d[1], v7.d[1]
+     9a4:      	mov	v23.d[1], v4.d[1]
+     9a8:      	stp	q26, q22, [x0, #0x140]
+     9ac:      	mov	v24.d[1], v5.d[1]
+     9b0:      	stp	q6, q0, [x0, #0x160]
+     9b4:      	stp	q1, q3, [x0, #0x120]
+     9b8:      	stp	q23, q24, [x0, #0x100]
+     9bc:      	add	sp, sp, #0x2d0
+     9c0:      	ldp	d9, d8, [sp, #0x30]
+     9c4:      	ldr	x29, [sp, #0x40]
+     9c8:      	ldp	d11, d10, [sp, #0x20]
+     9cc:      	ldp	d13, d12, [sp, #0x10]
+     9d0:      	ldp	d15, d14, [sp], #0x50
+     9d4:      	ret

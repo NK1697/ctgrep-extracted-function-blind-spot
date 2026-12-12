@@ -1,0 +1,15 @@
+### b_hotcold  flags: -target aarch64-linux-gnu -ffreestanding -mllvm -select-opti-loop-cycle-gain-threshold=0 -mllvm -disable-loop-level-heuristics -mllvm -hot-cold-split=true -O3
+MIR function decode_msg.cold.1 (cases/b_hotcold.c) has no IR record; checking it against file-level IR branches
+IR records (functions): ['decode_msg']
+MIR records (functions): ['decode_msg', 'decode_msg.cold.1']
+MIR functions with no IR record: ['decode_msg.cold.1']
+  MIR decode_msg: cjump_lines=[12]
+  MIR decode_msg.cold.1: cjump_lines=[14, 14]
+CTgrep verdict: NOTHING FLAGGED
+--- conditional branches in the object file:
+0000000000000000 <decode_msg>:
+       0:      	cbnz	w2, 0x8 <decode_msg+0x8>
+0000000000000000 <decode_msg.cold.1>:
+      40:      	b.hi	0x8cc <decode_msg.cold.1+0x8cc>
+     954:      	csel	w11, wzr, w10, ge
+     964:      	b.ne	0x8d8 <decode_msg.cold.1+0x8d8>

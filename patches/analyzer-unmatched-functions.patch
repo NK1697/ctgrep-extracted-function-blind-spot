@@ -1,0 +1,33 @@
+diff --git a/scripts/analyzer.py b/scripts/analyzer.py
+index 8799b02..4f2785e 100644
+--- a/scripts/analyzer.py
++++ b/scripts/analyzer.py
+@@ -49,13 +49,25 @@ def extract_problems(data, match_col=False):
+         cond_lines_by_file[filepath].update(cond_lines)
+         cond_locs_by_file[filepath].update(f"{line}:{col}" for line, col in zip(cond_lines, ir_obj.get("cond_cols", [])))
+ 
++    ir_files = {k[1] for k in data_ir}
+     for key, mf_obj in data_mf.items():
+         # check data_ir not empty first as IRCountInstr may not work on edge cases, eg. clang14 -flegacy-pass-manager
+-        if not data_ir or (data_ir and key not in data_ir):
++        if not data_ir:
+             continue
+-            
+-        ir_obj = data_ir[key]
+         function, filepath = key
++        ir_obj = data_ir.get(key)
++        if ir_obj is None:
++            # A machine function without an IR record was created after
++            # IRCountInstr ran (e.g. HotColdSplitting "f.cold.N",
++            # CodeExtractor/BlockExtractor, IROutliner, obfuscator outlining).
++            # Silently skipping it hides any branch the backend introduced in
++            # it. Check it against the file-level IR branch lines instead, the
++            # same fallback already used for code inlined from other functions.
++            if filepath not in ir_files:
++                continue
++            logger.warning(f"MIR function {function} ({filepath}) has no IR record; "
++                           f"checking it against file-level IR branches")
++            ir_obj = {}
+         if is_trivial(function) or is_trivial(filepath):
+             # Skip trivial functions or files
+             continue

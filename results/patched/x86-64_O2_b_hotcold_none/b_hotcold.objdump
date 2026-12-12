@@ -1,0 +1,180 @@
+
+results/patched/x86-64_O2_b_hotcold_none/b_hotcold.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <decode_msg>:
+       0:      	testl	%edx, %edx
+       2:      	jne	0x5 <decode_msg+0x5>
+       4:      	retq
+       5:      	pushq	%r14
+       7:      	pushq	%rbx
+       8:      	pushq	%rax
+       9:      	movq	%rsi, %rbx
+       c:      	movq	%rdi, %r14
+       f:      	callq	0x14 <decode_msg+0x14>
+      14:      	movq	%r14, %rax
+      17:      	movq	%rbx, %rcx
+      1a:      	leaq	0x20(%rbx), %rdx
+      1e:      	cmpq	%r14, %rdx
+      21:      	jbe	0xf9 <decode_msg+0xf9>
+      27:      	leaq	0x200(%rax), %rdx
+      2e:      	cmpq	%rcx, %rdx
+      31:      	jbe	0xf9 <decode_msg+0xf9>
+      37:      	addq	$0xe, %rax
+      3b:      	xorl	%edx, %edx
+      3d:      	jmp	0x54 <decode_msg+0x54>
+      3f:      	nop
+      40:      	movw	%si, (%rax)
+      43:      	incq	%rdx
+      46:      	addq	$0x10, %rax
+      4a:      	cmpq	$0x20, %rdx
+      4e:      	je	0x313 <decode_msg+0x313>
+      54:      	testb	$0x1, (%rcx,%rdx)
+      58:      	movl	$0x0, %esi
+      5d:      	je	0x64 <decode_msg+0x64>
+      5f:      	movl	$0x681, %esi            # imm = 0x681
+      64:      	movw	%si, -0xe(%rax)
+      68:      	testb	$0x2, (%rcx,%rdx)
+      6c:      	movl	$0x0, %esi
+      71:      	je	0x78 <decode_msg+0x78>
+      73:      	movl	$0x681, %esi            # imm = 0x681
+      78:      	movw	%si, -0xc(%rax)
+      7c:      	testb	$0x4, (%rcx,%rdx)
+      80:      	movl	$0x0, %esi
+      85:      	je	0x8c <decode_msg+0x8c>
+      87:      	movl	$0x681, %esi            # imm = 0x681
+      8c:      	movw	%si, -0xa(%rax)
+      90:      	testb	$0x8, (%rcx,%rdx)
+      94:      	movl	$0x0, %esi
+      99:      	je	0xa0 <decode_msg+0xa0>
+      9b:      	movl	$0x681, %esi            # imm = 0x681
+      a0:      	movw	%si, -0x8(%rax)
+      a4:      	testb	$0x10, (%rcx,%rdx)
+      a8:      	movl	$0x0, %esi
+      ad:      	je	0xb4 <decode_msg+0xb4>
+      af:      	movl	$0x681, %esi            # imm = 0x681
+      b4:      	movw	%si, -0x6(%rax)
+      b8:      	testb	$0x20, (%rcx,%rdx)
+      bc:      	movl	$0x0, %esi
+      c1:      	je	0xc8 <decode_msg+0xc8>
+      c3:      	movl	$0x681, %esi            # imm = 0x681
+      c8:      	movw	%si, -0x4(%rax)
+      cc:      	testb	$0x40, (%rcx,%rdx)
+      d0:      	movl	$0x0, %esi
+      d5:      	je	0xdc <decode_msg+0xdc>
+      d7:      	movl	$0x681, %esi            # imm = 0x681
+      dc:      	movw	%si, -0x2(%rax)
+      e0:      	cmpb	$0x0, (%rcx,%rdx)
+      e4:      	movl	$0x0, %esi
+      e9:      	jns	0x40 <decode_msg+0x40>
+      ef:      	movl	$0x681, %esi            # imm = 0x681
+      f4:      	jmp	0x40 <decode_msg+0x40>
+      f9:      	xorl	%edx, %edx
+      fb:      	nopl	(%rax,%rax)
+     100:      	movq	(%rcx,%rdx), %xmm13
+     106:      	punpcklbw	%xmm13, %xmm13  # xmm13 = xmm13[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+     10b:      	movdqa	%xmm13, %xmm9
+     110:      	pand	(%rip), %xmm9           # 0x119 <decode_msg+0x119>
+     119:      	pxor	%xmm0, %xmm0
+     11d:      	pcmpeqb	%xmm0, %xmm9
+     122:      	movdqa	(%rip), %xmm4           # 0x12a <decode_msg+0x12a>
+     12a:      	pandn	%xmm4, %xmm9
+     12f:      	movdqa	%xmm13, %xmm15
+     134:      	pand	(%rip), %xmm15          # 0x13d <decode_msg+0x13d>
+     13d:      	pcmpeqb	%xmm0, %xmm15
+     142:      	pandn	%xmm4, %xmm15
+     147:      	movdqa	%xmm13, %xmm8
+     14c:      	pand	(%rip), %xmm8           # 0x155 <decode_msg+0x155>
+     155:      	pcmpeqb	%xmm0, %xmm8
+     15a:      	pandn	%xmm4, %xmm8
+     15f:      	movdqa	%xmm13, %xmm3
+     164:      	pand	(%rip), %xmm3           # 0x16c <decode_msg+0x16c>
+     16c:      	pcmpeqb	%xmm0, %xmm3
+     170:      	pandn	%xmm4, %xmm3
+     174:      	movdqa	%xmm13, %xmm2
+     179:      	pand	(%rip), %xmm2           # 0x181 <decode_msg+0x181>
+     181:      	pcmpeqb	%xmm0, %xmm2
+     185:      	pandn	%xmm4, %xmm2
+     189:      	movdqa	%xmm13, %xmm5
+     18e:      	pand	(%rip), %xmm5           # 0x196 <decode_msg+0x196>
+     196:      	pcmpeqb	%xmm0, %xmm5
+     19a:      	pandn	%xmm4, %xmm5
+     19e:      	movdqa	%xmm13, %xmm1
+     1a3:      	pand	(%rip), %xmm1           # 0x1ab <decode_msg+0x1ab>
+     1ab:      	pcmpeqb	%xmm0, %xmm1
+     1af:      	pandn	%xmm4, %xmm1
+     1b3:      	pcmpgtb	(%rip), %xmm13          # 0x1bc <decode_msg+0x1bc>
+     1bc:      	pandn	%xmm4, %xmm13
+     1c1:      	movdqa	%xmm8, %xmm11
+     1c6:      	punpcklwd	%xmm3, %xmm11   # xmm11 = xmm11[0],xmm3[0],xmm11[1],xmm3[1],xmm11[2],xmm3[2],xmm11[3],xmm3[3]
+     1cb:      	movdqa	%xmm9, %xmm10
+     1d0:      	punpcklwd	%xmm15, %xmm10  # xmm10 = xmm10[0],xmm15[0],xmm10[1],xmm15[1],xmm10[2],xmm15[2],xmm10[3],xmm15[3]
+     1d5:      	movdqa	%xmm10, %xmm4
+     1da:      	punpckldq	%xmm11, %xmm4   # xmm4 = xmm4[0],xmm11[0],xmm4[1],xmm11[1]
+     1df:      	movdqa	%xmm1, %xmm14
+     1e4:      	punpcklwd	%xmm13, %xmm14  # xmm14 = xmm14[0],xmm13[0],xmm14[1],xmm13[1],xmm14[2],xmm13[2],xmm14[3],xmm13[3]
+     1e9:      	pshufd	$0x0, %xmm14, %xmm6     # xmm6 = xmm14[0,0,0,0]
+     1ef:      	movdqa	%xmm2, %xmm12
+     1f4:      	punpcklwd	%xmm5, %xmm12   # xmm12 = xmm12[0],xmm5[0],xmm12[1],xmm5[1],xmm12[2],xmm5[2],xmm12[3],xmm5[3]
+     1f9:      	pshufd	$0x0, %xmm12, %xmm0     # xmm0 = xmm12[0,0,0,0]
+     1ff:      	punpckhdq	%xmm6, %xmm0    # xmm0 = xmm0[2],xmm6[2],xmm0[3],xmm6[3]
+     203:      	movsd	%xmm4, %xmm0            # xmm0 = xmm4[0],xmm0[1]
+     207:      	movdqa	%xmm12, %xmm6
+     20c:      	punpckldq	%xmm14, %xmm6   # xmm6 = xmm6[0],xmm14[0],xmm6[1],xmm14[1]
+     211:      	pshufd	$0x55, %xmm11, %xmm7    # xmm7 = xmm11[1,1,1,1]
+     217:      	pshufd	$0x55, %xmm10, %xmm4    # xmm4 = xmm10[1,1,1,1]
+     21d:      	punpckldq	%xmm7, %xmm4    # xmm4 = xmm4[0],xmm7[0],xmm4[1],xmm7[1]
+     221:      	shufps	$0xe4, %xmm6, %xmm4     # xmm4 = xmm4[0,1],xmm6[2,3]
+     225:      	pshufd	$0xaa, %xmm14, %xmm7    # xmm7 = xmm14[2,2,2,2]
+     22b:      	pshufd	$0xaa, %xmm12, %xmm6    # xmm6 = xmm12[2,2,2,2]
+     231:      	punpckhdq	%xmm7, %xmm6    # xmm6 = xmm6[2],xmm7[2],xmm6[3],xmm7[3]
+     235:      	pshufd	$0xff, %xmm10, %xmm7    # xmm7 = xmm10[3,3,3,3]
+     23b:      	punpckhdq	%xmm11, %xmm10  # xmm10 = xmm10[2],xmm11[2],xmm10[3],xmm11[3]
+     240:      	movsd	%xmm10, %xmm6           # xmm6 = xmm10[0],xmm6[1]
+     245:      	punpckhdq	%xmm14, %xmm12  # xmm12 = xmm12[2],xmm14[2],xmm12[3],xmm14[3]
+     24a:      	pshufd	$0xff, %xmm11, %xmm10   # xmm10 = xmm11[3,3,3,3]
+     250:      	punpckldq	%xmm10, %xmm7   # xmm7 = xmm7[0],xmm10[0],xmm7[1],xmm10[1]
+     255:      	shufps	$0xe4, %xmm12, %xmm7    # xmm7 = xmm7[0,1],xmm12[2,3]
+     25a:      	punpckhwd	%xmm3, %xmm8    # xmm8 = xmm8[4],xmm3[4],xmm8[5],xmm3[5],xmm8[6],xmm3[6],xmm8[7],xmm3[7]
+     25f:      	punpckhwd	%xmm15, %xmm9   # xmm9 = xmm9[4],xmm15[4],xmm9[5],xmm15[5],xmm9[6],xmm15[6],xmm9[7],xmm15[7]
+     264:      	movdqa	%xmm9, %xmm10
+     269:      	punpckldq	%xmm8, %xmm10   # xmm10 = xmm10[0],xmm8[0],xmm10[1],xmm8[1]
+     26e:      	punpckhwd	%xmm13, %xmm1   # xmm1 = xmm1[4],xmm13[4],xmm1[5],xmm13[5],xmm1[6],xmm13[6],xmm1[7],xmm13[7]
+     273:      	pshufd	$0x0, %xmm1, %xmm11     # xmm11 = xmm1[0,0,0,0]
+     279:      	punpckhwd	%xmm5, %xmm2    # xmm2 = xmm2[4],xmm5[4],xmm2[5],xmm5[5],xmm2[6],xmm5[6],xmm2[7],xmm5[7]
+     27d:      	pshufd	$0x0, %xmm2, %xmm3      # xmm3 = xmm2[0,0,0,0]
+     282:      	punpckhdq	%xmm11, %xmm3   # xmm3 = xmm3[2],xmm11[2],xmm3[3],xmm11[3]
+     287:      	movsd	%xmm10, %xmm3           # xmm3 = xmm10[0],xmm3[1]
+     28c:      	movdqa	%xmm2, %xmm5
+     290:      	punpckldq	%xmm1, %xmm5    # xmm5 = xmm5[0],xmm1[0],xmm5[1],xmm1[1]
+     294:      	pshufd	$0x55, %xmm8, %xmm10    # xmm10 = xmm8[1,1,1,1]
+     29a:      	pshufd	$0x55, %xmm9, %xmm11    # xmm11 = xmm9[1,1,1,1]
+     2a0:      	punpckldq	%xmm10, %xmm11  # xmm11 = xmm11[0],xmm10[0],xmm11[1],xmm10[1]
+     2a5:      	shufps	$0xe4, %xmm5, %xmm11    # xmm11 = xmm11[0,1],xmm5[2,3]
+     2aa:      	pshufd	$0xaa, %xmm1, %xmm5     # xmm5 = xmm1[2,2,2,2]
+     2af:      	pshufd	$0xaa, %xmm2, %xmm10    # xmm10 = xmm2[2,2,2,2]
+     2b5:      	punpckhdq	%xmm5, %xmm10   # xmm10 = xmm10[2],xmm5[2],xmm10[3],xmm5[3]
+     2ba:      	pshufd	$0xff, %xmm9, %xmm5     # xmm5 = xmm9[3,3,3,3]
+     2c0:      	punpckhdq	%xmm8, %xmm9    # xmm9 = xmm9[2],xmm8[2],xmm9[3],xmm8[3]
+     2c5:      	movsd	%xmm9, %xmm10           # xmm10 = xmm9[0],xmm10[1]
+     2ca:      	punpckhdq	%xmm1, %xmm2    # xmm2 = xmm2[2],xmm1[2],xmm2[3],xmm1[3]
+     2ce:      	pshufd	$0xff, %xmm8, %xmm1     # xmm1 = xmm8[3,3,3,3]
+     2d4:      	punpckldq	%xmm1, %xmm5    # xmm5 = xmm5[0],xmm1[0],xmm5[1],xmm1[1]
+     2d8:      	shufps	$0xe4, %xmm2, %xmm5     # xmm5 = xmm5[0,1],xmm2[2,3]
+     2dc:      	movups	%xmm5, 0x70(%rax)
+     2e0:      	movupd	%xmm10, 0x60(%rax)
+     2e6:      	movups	%xmm11, 0x50(%rax)
+     2eb:      	movupd	%xmm3, 0x40(%rax)
+     2f0:      	movups	%xmm7, 0x30(%rax)
+     2f4:      	movupd	%xmm6, 0x20(%rax)
+     2f9:      	movups	%xmm4, 0x10(%rax)
+     2fd:      	movupd	%xmm0, (%rax)
+     301:      	addq	$0x8, %rdx
+     305:      	subq	$-0x80, %rax
+     309:      	cmpq	$0x20, %rdx
+     30d:      	jne	0x100 <decode_msg+0x100>
+     313:      	addq	$0x8, %rsp
+     317:      	popq	%rbx
+     318:      	popq	%r14
+     31a:      	retq

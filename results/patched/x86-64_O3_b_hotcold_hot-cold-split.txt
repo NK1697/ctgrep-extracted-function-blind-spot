@@ -1,0 +1,23 @@
+### b_hotcold  flags: -target x86_64-linux-gnu -ffreestanding -mllvm -hot-cold-split=true -O3
+MIR function decode_msg.cold.1 (cases/b_hotcold.c) has no IR record; checking it against file-level IR branches
+IR records (functions): ['decode_msg']
+MIR records (functions): ['decode_msg', 'decode_msg.cold.1']
+MIR functions with no IR record: ['decode_msg.cold.1']
+  MIR decode_msg: cjump_lines=[12]
+  MIR decode_msg.cold.1: cjump_lines=[14, 14, 17, 17, 17, 17, 17, 17, 17, 17, 14]
+CTgrep verdict: FLAGGED decode_msg.cold.1: introduced cjump at line 17: r[8 * i + j] = mask & ((KYBER_Q + 1) / 2);
+--- conditional branches in the object file:
+0000000000000000 <decode_msg>:
+       2:      	jne	0x5 <decode_msg+0x5>
+0000000000000000 <decode_msg.cold.1>:
+      16:      	jbe	0xef <decode_msg.cold.1+0xef>
+      26:      	jbe	0xef <decode_msg.cold.1+0xef>
+      3c:      	je	0x43 <decode_msg.cold.1+0x43>
+      51:      	je	0x58 <decode_msg.cold.1+0x58>
+      66:      	je	0x6d <decode_msg.cold.1+0x6d>
+      7b:      	je	0x82 <decode_msg.cold.1+0x82>
+      90:      	je	0x97 <decode_msg.cold.1+0x97>
+      a5:      	je	0xac <decode_msg.cold.1+0xac>
+      ba:      	je	0xc1 <decode_msg.cold.1+0xc1>
+      cf:      	jns	0xd6 <decode_msg.cold.1+0xd6>
+      e4:      	jne	0x32 <decode_msg.cold.1+0x32>

@@ -1,0 +1,45 @@
+
+results/upstream/x86-64_Os_b_hotcold_hot-cold-split/b_hotcold.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <decode_msg>:
+       0:      	testl	%edx, %edx
+       2:      	jne	0x5 <decode_msg+0x5>
+       4:      	retq
+       5:      	pushq	%rax
+       6:      	movq	%rdi, %rax
+       9:      	movq	%rsi, %rdi
+       c:      	movq	%rax, %rsi
+       f:      	callq	0x14 <decode_msg+0x14>
+      14:      	addq	$0x8, %rsp
+      18:      	retq
+
+Disassembly of section .text.unlikely.:
+
+0000000000000000 <decode_msg.cold.1>:
+       0:      	pushq	%r14
+       2:      	pushq	%rbx
+       3:      	pushq	%rax
+       4:      	movq	%rsi, %rbx
+       7:      	movq	%rdi, %r14
+       a:      	callq	0xf <decode_msg.cold.1+0xf>
+       f:      	xorl	%eax, %eax
+      11:      	xorl	%ecx, %ecx
+      13:      	movzbl	(%r14,%rax), %esi
+      18:      	xorl	%edx, %edx
+      1a:      	btl	%ecx, %esi
+      1d:      	jae	0x24 <decode_msg.cold.1+0x24>
+      1f:      	movl	$0x681, %edx            # imm = 0x681
+      24:      	movw	%dx, (%rbx,%rcx,2)
+      28:      	incq	%rcx
+      2b:      	cmpq	$0x8, %rcx
+      2f:      	jne	0x13 <decode_msg.cold.1+0x13>
+      31:      	incq	%rax
+      34:      	addq	$0x10, %rbx
+      38:      	cmpq	$0x20, %rax
+      3c:      	jne	0x11 <decode_msg.cold.1+0x11>
+      3e:      	addq	$0x8, %rsp
+      42:      	popq	%rbx
+      43:      	popq	%r14
+      45:      	retq

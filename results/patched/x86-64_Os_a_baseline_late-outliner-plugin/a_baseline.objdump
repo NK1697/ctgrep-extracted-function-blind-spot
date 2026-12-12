@@ -1,0 +1,31 @@
+
+results/patched/x86-64_Os_a_baseline_late-outliner-plugin/a_baseline.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <poly_frommsg>:
+       0:      	pushq	%rax
+       1:      	movq	%rsi, %rax
+       4:      	movq	%rdi, %rsi
+       7:      	movq	%rax, %rdi
+       a:      	callq	0x14 <poly_frommsg.outlined>
+       f:      	addq	$0x8, %rsp
+      13:      	retq
+
+0000000000000014 <poly_frommsg.outlined>:
+      14:      	xorl	%eax, %eax
+      16:      	xorl	%ecx, %ecx
+      18:      	movzbl	(%rdi,%rax), %r8d
+      1d:      	xorl	%edx, %edx
+      1f:      	btl	%ecx, %r8d
+      23:      	jae	0x2a <poly_frommsg.outlined+0x16>
+      25:      	movl	$0x681, %edx            # imm = 0x681
+      2a:      	movw	%dx, (%rsi,%rcx,2)
+      2e:      	incq	%rcx
+      31:      	cmpq	$0x8, %rcx
+      35:      	jne	0x18 <poly_frommsg.outlined+0x4>
+      37:      	incq	%rax
+      3a:      	addq	$0x10, %rsi
+      3e:      	cmpq	$0x20, %rax
+      42:      	jne	0x16 <poly_frommsg.outlined+0x2>
+      44:      	retq

@@ -1,0 +1,20 @@
+### a_baseline  flags: -target x86_64-linux-gnu -ffreestanding -O2
+IR records (functions): ['poly_frommsg']
+MIR records (functions): ['poly_frommsg']
+MIR functions with no IR record: []
+  MIR poly_frommsg: cjump_lines=[9, 9, 12, 12, 12, 12, 12, 12, 12, 12, 9]
+CTgrep verdict: FLAGGED poly_frommsg: introduced cjump at line 12: r[8 * i + j] = mask & ((KYBER_Q + 1) / 2);
+--- conditional branches in the object file:
+0000000000000000 <poly_frommsg>:
+       7:      	jbe	0xe9 <poly_frommsg+0xe9>
+      17:      	jbe	0xe9 <poly_frommsg+0xe9>
+      3e:      	je	0x303 <poly_frommsg+0x303>
+      4d:      	je	0x54 <poly_frommsg+0x54>
+      61:      	je	0x68 <poly_frommsg+0x68>
+      75:      	je	0x7c <poly_frommsg+0x7c>
+      89:      	je	0x90 <poly_frommsg+0x90>
+      9d:      	je	0xa4 <poly_frommsg+0xa4>
+      b1:      	je	0xb8 <poly_frommsg+0xb8>
+      c5:      	je	0xcc <poly_frommsg+0xcc>
+      d9:      	jns	0x30 <poly_frommsg+0x30>
+     2fd:      	jne	0xf0 <poly_frommsg+0xf0>

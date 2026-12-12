@@ -1,0 +1,29 @@
+### a_baseline  flags: -target x86_64-linux-gnu -ffreestanding -Xclang -load -Xclang /home/user/repro/plugin/LateLoopOutliner.so -fpass-plugin=/home/user/repro/plugin/LateLoopOutliner.so -mllvm -late-outline-funcs=poly_frommsg -O3
+MIR function poly_frommsg.outlined (cases/a_baseline.c) has no IR record; checking it against file-level IR branches
+IR records (functions): ['poly_frommsg']
+MIR records (functions): ['poly_frommsg', 'poly_frommsg.outlined']
+MIR functions with no IR record: ['poly_frommsg.outlined']
+  MIR poly_frommsg: cjump_lines=[9, 9]
+  MIR poly_frommsg.outlined: cjump_lines=[9, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+CTgrep verdict: FLAGGED poly_frommsg.outlined: introduced cjump at line 12: r[8 * i + j] = mask & ((KYBER_Q + 1) / 2);
+--- conditional branches in the object file:
+0000000000000000 <poly_frommsg>:
+       a:      	jbe	0x29 <poly_frommsg+0x29>
+      16:      	jbe	0x29 <poly_frommsg+0x29>
+0000000000000880 <poly_frommsg.outlined>:
+     89e:      	je	0x9f2 <poly_frommsg.outlined+0x172>
+     8ad:      	jne	0x940 <poly_frommsg.outlined+0xc0>
+     8c0:      	jne	0x958 <poly_frommsg.outlined+0xd8>
+     8d3:      	jne	0x970 <poly_frommsg.outlined+0xf0>
+     8e6:      	jne	0x988 <poly_frommsg.outlined+0x108>
+     8f9:      	jne	0x9a0 <poly_frommsg.outlined+0x120>
+     90c:      	jne	0x9b8 <poly_frommsg.outlined+0x138>
+     91f:      	jne	0x9d0 <poly_frommsg.outlined+0x150>
+     932:      	jns	0x890 <poly_frommsg.outlined+0x10>
+     952:      	je	0x8c6 <poly_frommsg.outlined+0x46>
+     96a:      	je	0x8d9 <poly_frommsg.outlined+0x59>
+     982:      	je	0x8ec <poly_frommsg.outlined+0x6c>
+     99a:      	je	0x8ff <poly_frommsg.outlined+0x7f>
+     9b2:      	je	0x912 <poly_frommsg.outlined+0x92>
+     9ca:      	je	0x925 <poly_frommsg.outlined+0xa5>
+     9e2:      	jns	0x890 <poly_frommsg.outlined+0x10>

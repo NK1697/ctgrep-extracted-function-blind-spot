@@ -1,0 +1,37 @@
+
+results/patched/x86-64_O1_a_baseline_late-outliner-plugin/a_baseline.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <poly_frommsg>:
+       0:      	pushq	%rax
+       1:      	movq	%rsi, %rax
+       4:      	movq	%rdi, %rsi
+       7:      	movq	%rax, %rdi
+       a:      	callq	0x20 <poly_frommsg.outlined>
+       f:      	addq	$0x8, %rsp
+      13:      	retq
+      14:      	nopw	%cs:(%rax,%rax)
+
+0000000000000020 <poly_frommsg.outlined>:
+      20:      	xorl	%eax, %eax
+      22:      	jmp	0x3d <poly_frommsg.outlined+0x1d>
+      24:      	nopw	%cs:(%rax,%rax)
+      30:      	incq	%rax
+      33:      	addq	$0x10, %rsi
+      37:      	cmpq	$0x20, %rax
+      3b:      	je	0x71 <poly_frommsg.outlined+0x51>
+      3d:      	xorl	%ecx, %ecx
+      3f:      	jmp	0x5d <poly_frommsg.outlined+0x3d>
+      41:      	nopw	%cs:(%rax,%rax)
+      50:      	movw	%dx, (%rsi,%rcx,2)
+      54:      	incq	%rcx
+      57:      	cmpq	$0x8, %rcx
+      5b:      	je	0x30 <poly_frommsg.outlined+0x10>
+      5d:      	movzbl	(%rdi,%rax), %r8d
+      62:      	xorl	%edx, %edx
+      64:      	btl	%ecx, %r8d
+      68:      	jae	0x50 <poly_frommsg.outlined+0x30>
+      6a:      	movl	$0x681, %edx            # imm = 0x681
+      6f:      	jmp	0x50 <poly_frommsg.outlined+0x30>
+      71:      	retq

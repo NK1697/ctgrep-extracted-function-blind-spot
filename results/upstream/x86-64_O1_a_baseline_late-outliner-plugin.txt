@@ -1,0 +1,13 @@
+### a_baseline  flags: -target x86_64-linux-gnu -ffreestanding -Xclang -load -Xclang /home/user/repro/plugin/LateLoopOutliner.so -fpass-plugin=/home/user/repro/plugin/LateLoopOutliner.so -mllvm -late-outline-funcs=poly_frommsg -O1
+IR records (functions): ['poly_frommsg']
+MIR records (functions): ['poly_frommsg', 'poly_frommsg.outlined']
+MIR functions with no IR record: ['poly_frommsg.outlined']
+  MIR poly_frommsg: cjump_lines=[]
+  MIR poly_frommsg.outlined: cjump_lines=[9, 10, 12]
+CTgrep verdict: NOTHING FLAGGED
+--- conditional branches in the object file:
+0000000000000000 <poly_frommsg>:
+0000000000000020 <poly_frommsg.outlined>:
+      3b:      	je	0x71 <poly_frommsg.outlined+0x51>
+      5b:      	je	0x30 <poly_frommsg.outlined+0x10>
+      68:      	jae	0x50 <poly_frommsg.outlined+0x30>
