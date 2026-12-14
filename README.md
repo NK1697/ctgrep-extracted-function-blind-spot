@@ -6,6 +6,8 @@ This repository documents a coverage gap in **CTgrep** (Liu, Martínez Gavier, Z
 
 Functions like that are created by stock LLVM passes that run after the IR snapshot: HotColdSplitting (`f.cold.N`), CodeExtractor and BlockExtractor, and the function-outlining passes of LLVM-based obfuscators.
 
+> **Status (2026-12-14):** Reported to the CTgrep authors, who replied promptly. The `artifact` branch intentionally keeps the paper's original analysis, and extracted functions do not arise in the configurations the paper studied. The rewritten CTgrep on the [`dev` branch](https://github.com/chinggg/CTgrep/tree/dev), which matches machine code against source locations across the whole translation unit, already reports these cases. We confirmed this for `dev` @ `c462c79` with stock clang 18: `ctgrep scan` reports `b_hotcold.c:17:24 cjump decode_msg.cold.1` under `-O2 -mllvm -hot-cold-split=true`. This repository documents the behaviour of the paper artifact (commit `29ed6d7`) only.
+
 ## Result
 
 On CTgrep's own motivating example (the CLANGOVER kernel, ML-KEM `poly_frommsg`):
